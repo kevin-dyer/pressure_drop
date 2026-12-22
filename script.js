@@ -17,7 +17,7 @@ function renderCatalog() {
     if (product.images && product.images.length) {
       const image = document.createElement('img');
       image.loading = 'lazy';
-      image.src = `assets/products/${product.images[0]}.webp`;
+      image.src = productImagePath(product.images[0]);
       image.alt = `${product.name}, photo 1 of ${product.images.length}`;
       gallery.append(image);
 
@@ -36,7 +36,7 @@ function renderCatalog() {
         next.textContent = '→';
         next.setAttribute('aria-label', `Next photo of ${product.name}`);
         const updateImage = () => {
-          image.src = `assets/products/${product.images[currentImage]}.webp`;
+          image.src = productImagePath(product.images[currentImage]);
           image.alt = `${product.name}, photo ${currentImage + 1} of ${product.images.length}`;
           count.textContent = `${currentImage + 1} / ${product.images.length}`;
         };
@@ -73,9 +73,14 @@ function renderCatalog() {
     const description = document.createElement('p');
     description.textContent = product.description;
 
-    const price = document.createElement('strong');
+    const price = document.createElement(product.quoteOnly ? 'a' : 'strong');
     price.className = 'catalog-price';
-    price.textContent = currency.format(product.variants[0].price);
+    if (product.quoteOnly) {
+      price.href = product.url;
+      price.textContent = 'Contact us for pricing ↗';
+    } else {
+      price.textContent = currency.format(product.variants[0].price);
+    }
     price.setAttribute('aria-live', 'polite');
 
     card.append(gallery, label, title, description);
@@ -99,11 +104,11 @@ function renderCatalog() {
 
     const priceLabel = document.createElement('span');
     priceLabel.className = 'catalog-price-label';
-    priceLabel.textContent = 'EXPORTED PRICE';
+    priceLabel.textContent = product.quoteOnly ? 'PRICING' : product.priceLabel || 'EXPORTED PRICE';
     const link = document.createElement('a');
     link.className = 'product-link';
-    link.href = product.url;
-    link.textContent = product.url.endsWith('/s/shop') ? 'Visit current store ↗' : 'View current listing ↗';
+    link.href = `product.html?item=${encodeURIComponent(product.name)}`;
+    link.textContent = 'View product details ↗';
     card.append(priceLabel, price, link);
     catalogGrid.append(card);
   });
@@ -111,19 +116,3 @@ function renderCatalog() {
 
 catalogFilter.addEventListener('change', renderCatalog);
 renderCatalog();
-
-const loadVideo = document.querySelector('#load-video');
-if (location.protocol === 'file:') {
-  loadVideo.disabled = true;
-  loadVideo.textContent = 'Embedded video requires an HTTP(S) preview. Use the YouTube link below.';
-} else {
-  loadVideo.addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/0-afERlnXUw';
-    frame.title = 'King Tubby RO Unit for wine filtration';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.allowFullscreen = true;
-    loadVideo.replaceWith(frame);
-  });
-}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test cart | Pressure Drop Filtration</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="cart-store.js" defer></script>
+  <script src="cart.js" defer></script>
+</head>
+<body>
+  <div class="announcement">TEST STORE ONLY &nbsp; / &nbsp; NO REAL ORDERS OR PAYMENTS</div>
+  <header class="site-header"><div class="header-inner wrap">
+    <a class="brand" href="index.html#home" aria-label="Pressure Drop Filtration home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="primary-nav" aria-label="Main navigation"><a href="index.html#solutions">Solutions</a><a href="index.html#catalog">Shop</a><a href="index.html#about">Our story</a><a href="index.html#resources">Resources</a><a href="faq.html">FAQs</a><a href="cart.html">Cart (<span data-cart-count>0</span>)</a><a href="contact.html" class="nav-contact">Get in touch <span>↗</span></a></nav>
+  </div></header>
+  <main class="wrap cart-page">
+    <a class="back-link" href="index.html#catalog">← Continue shopping</a>
+    <div class="section-label">SANDBOX CHECKOUT</div>
+    <h1>Your test cart</h1>
+    <p class="cart-intro">No real orders or payments. Shipping estimates use unverified package data and are for testing only. Your shipping address is sent to Shippo for a test quote and collected again in Stripe; use the same address in both places.</p>
+    <div class="cart-layout">
+      <section aria-label="Cart items">
+        <div id="cart-items"></div>
+        <p id="cart-message" class="cart-status" role="status"></p>
+        <button id="clear-cart" type="button" class="text-button">Clear test cart</button>
+      </section>
+      <section class="checkout-panel">
+        <h2>Test checkout</h2>
+        <p class="cart-subtotal">Subtotal <strong id="subtotal">$0.00</strong></p>
+        <p class="checkout-note">Tax and sandbox shipping are calculated at checkout. Some items cannot be quoted until package details are provided. No inventory is reserved.</p>
+        <form id="checkout-form">
+          <h3>US shipping address for test quote</h3>
+          <label for="name">Name</label><input id="name" name="name" autocomplete="shipping name" required maxlength="100">
+          <label for="street1">Address</label><input id="street1" name="street1" autocomplete="shipping address-line1" required maxlength="100">
+          <label for="street2">Address line 2 (optional)</label><input id="street2" name="street2" autocomplete="shipping address-line2" maxlength="100">
+          <label for="city">City</label><input id="city" name="city" autocomplete="shipping address-level2" required maxlength="100">
+          <div class="address-row">
+            <div><label for="state">State (two letters)</label><input id="state" name="state" autocomplete="shipping address-level1" required pattern="[A-Za-z]{2}" maxlength="2"></div>
+            <div><label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="shipping postal-code" required pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10"></div>
+          </div>
+          <button class="button button-dark" id="checkout-button" type="submit">Continue to Stripe test checkout →</button>
+          <p id="checkout-message" class="cart-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to use the test cart.</noscript>
+  </main>
+  <footer><div class="wrap"><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><a href="faq.html">QUESTIONS? VISIT OUR FAQ →</a><a href="index.html#home">HOME ↑</a></div></div></footer>
+</body>
+</html>

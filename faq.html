@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
+  <script src="cart-store.js" defer></script>
 </head>
 <body>
   <div class="announcement"><span class="announcement-dot"></span> FILTRATION FOR THE INDEPENDENT WINEMAKER <span class="announcement-separator">/</span> BUILT FOR THE WAY YOU WORK</div>
@@ -27,7 +28,8 @@
         <a href="index.html#about">Our story</a>
         <a href="index.html#resources">Resources</a>
         <a href="faq.html" aria-current="page">FAQs</a>
-        <a href="index.html#contact" class="nav-contact">Get in touch <span>↗</span></a>
+        <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        <a href="contact.html" class="nav-contact">Get in touch <span>↗</span></a>
       </nav>
     </div>
   </header>
@@ -38,7 +40,7 @@
         <div class="eyebrow"><span class="eyebrow-line"></span> KNOWLEDGE FOR THE CELLAR</div>
         <h1>Good questions.<br><em>Clear answers.</em></h1>
         <p>From choosing a membrane to caring for your equipment, here’s what independent winemakers often ask us.</p>
-        <a class="inline-link" href="https://www.pressuredropfiltration.com/contact-us">Have a different question? Get in touch <span>↗</span></a>
+        <a class="inline-link" href="contact.html">Have a different question? Get in touch <span>↗</span></a>
       </div>
     </section>
 
@@ -72,7 +74,7 @@
           </details>
           <details>
             <summary>Which membrane should I choose?</summary>
-            <p>XLP offers higher permeate throughput; BW offers greater selectivity at a lower flow rate. We also offer compatible NF and MF membrane options. The right choice depends on your application and the specific membrane: <a href="https://www.pressuredropfiltration.com/contact-us">contact us</a> to confirm fit and availability.</p>
+            <p>XLP offers higher permeate throughput; BW offers greater selectivity at a lower flow rate. We also offer compatible NF and MF membrane options. The right choice depends on your application and the specific membrane: <a href="contact.html">contact us</a> to confirm fit and availability.</p>
           </details>
         </section>
 
@@ -135,12 +137,12 @@
           </details>
           <details>
             <summary>What should I do if permeate flow is low or pressure seems wrong?</summary>
-            <p>Stop and consult the <a href="https://www.pressuredropfiltration.com/king-tubby-manual">King Tubby manual</a> or contact us before making adjustments. Wine temperature, a clogged prefilter, membrane fouling, air, and other equipment issues can affect performance. Tell us what changed and what you have already checked so we can help troubleshoot safely.</p>
+            <p>Stop and consult the <a href="manuals.html#king-tubby">King Tubby manual</a> or contact us before making adjustments. Wine temperature, a clogged prefilter, membrane fouling, air, and other equipment issues can affect performance. Tell us what changed and what you have already checked so we can help troubleshoot safely.</p>
           </details>
           <details>
             <summary>How do I clean, regenerate, and store the equipment?</summary>
             <p>Follow the current manual for your specific unit and filter media. Cleaning and regeneration procedures differ by product and involve chemicals that require appropriate training and protective equipment. Never substitute chemicals or reconnect equipment until the prescribed rinsing and checks are complete.</p>
-            <p><a href="https://www.pressuredropfiltration.com/king-tubby-manual">King Tubby manual ↗</a> &nbsp; <a href="https://www.pressuredropfiltration.com/anion-exchange-manual">Anion exchange manual ↗</a> &nbsp; <a href="https://www.pressuredropfiltration.com/activated-carbon-manual">Activated carbon manual ↗</a></p>
+            <p><a href="manuals.html#king-tubby">King Tubby manual →</a> &nbsp; <a href="manuals.html#anion-resin">Anion exchange manual →</a> &nbsp; <a href="manuals.html#carbon-filter">Activated carbon manual →</a></p>
           </details>
           <details>
             <summary>What are current prices, shipping costs, and lead times?</summary>
@@ -148,14 +150,14 @@
           </details>
           <details>
             <summary>Can I see a demonstration or talk through my setup?</summary>
-            <p>Absolutely. Watch the <a href="https://youtu.be/0-afERlnXUw">King Tubby introduction</a>, <a href="https://www.pressuredropfiltration.com/virtual-demo-registration">request a virtual demo</a>, or <a href="https://www.pressuredropfiltration.com/contact-us">contact us</a> to discuss your wine, lot size, and filtration goals.</p>
+            <p>Absolutely. Watch the <a href="https://youtu.be/0-afERlnXUw">King Tubby introduction</a> or <a href="contact.html">contact us</a> to discuss your wine, lot size, and filtration goals.</p>
           </details>
         </section>
         <div class="faq-note">Filtration results depend on the wine, equipment, and operating conditions. Follow the current manuals and applicable regulations, and contact us for guidance specific to your process.</div>
       </div>
     </div>
-    <section class="contact-section"><div class="wrap contact-inner"><div><div class="eyebrow light"><span class="eyebrow-line"></span> WE’RE HERE TO HELP</div><h2>Let’s talk about<br><em>your wine.</em></h2></div><div><p>Every cellar is different. Tell us what you’re working on and we’ll help you find a practical path forward.</p><a class="button button-light" href="https://www.pressuredropfiltration.com/contact-us">Get in touch <span>↗</span></a></div></div></section>
+    <section class="contact-section"><div class="wrap contact-inner"><div><div class="eyebrow light"><span class="eyebrow-line"></span> WE’RE HERE TO HELP</div><h2>Let’s talk about<br><em>your wine.</em></h2></div><div><p>Every cellar is different. Tell us what you’re working on and we’ll help you find a practical path forward.</p><a class="button button-light" href="contact.html">Get in touch <span>↗</span></a></div></div></section>
   </main>
-  <footer><div class="wrap"><div class="footer-top"><a class="brand footer-brand" href="index.html#home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a><p>Thoughtful filtration for the<br>independently minded.</p><div class="footer-links"><div><small>EXPLORE</small><a href="index.html#shop">Shop</a><a href="index.html#membranes">Membranes</a><a href="index.html#about">Our story</a></div><div><small>CONNECT</small><a href="index.html#resources">Resources</a><a href="faq.html" aria-current="page">FAQs</a><a href="https://www.pressuredropfiltration.com/contact-us">Contact us</a><a href="https://www.pressuredropfiltration.com/virtual-demo-registration">Virtual demo</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><span>MADE FOR THE CRAFT. MADE FOR YOU.</span><a href="#top">BACK TO TOP ↑</a></div></div></footer>
+  <footer><div class="wrap"><div class="footer-top"><a class="brand footer-brand" href="index.html#home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a><p>Thoughtful filtration for the<br>independently minded.</p><div class="footer-links"><div><small>EXPLORE</small><a href="index.html#shop">Shop</a><a href="index.html#membranes">Membranes</a><a href="index.html#about">Our story</a></div><div><small>CONNECT</small><a href="index.html#resources">Resources</a><a href="faq.html" aria-current="page">FAQs</a><a href="contact.html">Contact us</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><span>MADE FOR THE CRAFT. MADE FOR YOU.</span><a href="#top">BACK TO TOP ↑</a></div></div></footer>
 </body>
 </html>

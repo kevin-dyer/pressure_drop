@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="site.js" defer></script>
   <script src="catalog.js" defer></script>
+  <script src="cart-store.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -29,7 +30,8 @@
         <a href="#about">Our story</a>
         <a href="#resources">Resources</a>
         <a href="faq.html">FAQs</a>
-        <a href="#contact" class="nav-contact">Get in touch <span>↗</span></a>
+        <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
+        <a href="contact.html" class="nav-contact">Get in touch <span>↗</span></a>
       </nav>
     </div>
   </header>
@@ -69,19 +71,19 @@
         <div class="section-heading"><div><h2>Tools for a better <em>vintage.</em></h2><p>Considered solutions for your cellar, from the first drop to the last.</p></div><a class="inline-link" href="#catalog">Browse catalog preview <span>↗</span></a></div>
         <div class="product-grid">
           <article class="product-card">
-            <div class="product-image product-image-photo"><img src="assets/products/DCZKDQT2YQCPGDP7RTRYP4QQ.webp" alt="King Tubby reverse osmosis system"><span class="product-tag">THE FILTRATION SYSTEM</span></div>
+            <div class="product-image product-image-photo product-image-contain king-tubby-image"><img src="assets/products/king-tubby-front.webp" alt="King Tubby reverse osmosis system"><span class="product-tag">THE FILTRATION SYSTEM</span></div>
             <div class="product-meta"><span>01 / EQUIPMENT</span><span>BUILT FOR THE CELLAR</span></div>
             <h3>Meet King Tubby.</h3><p>A practical reverse osmosis system made with small-scale wine and beverage producers in mind.</p>
-            <a class="product-link" href="https://www.pressuredropfiltration.com/product/king-tubby-3-4-hp-wine-and-beverage-ro-unit/5">Explore the system <span>↗</span></a>
+            <a class="product-link" href="product.html?item=King%20Tubby%20-%203%2F4%20HP%20Wine%20and%20Beverage%20RO%20Unit">Explore the system <span>↗</span></a>
           </article>
           <article class="product-card">
-            <div class="product-image product-art membrane-art"><span class="product-tag">FIND YOUR FIT</span><div class="membrane-shape"><i></i><i></i><i></i></div><span class="image-note">PRODUCT IMAGE PLACEHOLDER</span></div>
+            <div class="product-image product-image-photo product-image-contain"><img src="assets/products/4040-ro-membrane.png" alt="4040 membrane"><span class="product-tag">FIND YOUR FIT</span></div>
             <div class="product-meta"><span>02 / MEMBRANES</span><span>BW · XLP · NF · MF</span></div>
             <h3>Membranes that do more.</h3><p>Explore compatible membrane options for your system and your filtration goals.</p>
             <a class="product-link" href="#membranes">Explore membranes <span>↗</span></a>
           </article>
           <article class="product-card">
-            <div class="product-image product-image-photo"><img src="assets/products/BC2CMZJAOYAF2OLVSUXLAAP5.webp" alt="Volatile acidity filtration kit"><span class="product-tag">CELLAR ESSENTIALS</span></div>
+            <div class="product-image product-image-photo product-image-contain"><img src="assets/products/NQF3YO63T5CNW5YAIQXEUPPM.webp" alt="1.0 cu. ft. volatile acidity filtration kit"><span class="product-tag">CELLAR ESSENTIALS</span></div>
             <div class="product-meta"><span>03 / TREATMENT</span><span>THOUGHTFUL SOLUTIONS</span></div>
             <h3>More ways to refine.</h3><p>Explore treatment kits, activated carbon, and ion exchange options for your process.</p>
             <a class="product-link" href="#catalog">Explore treatments <span>↗</span></a>
@@ -106,18 +108,18 @@
       </div>
       <noscript><p>Enable JavaScript to view the catalog preview, or <a href="https://www.pressuredropfiltration.com/s/shop">visit the current store</a>.</p></noscript>
       <div class="catalog-grid" id="catalog-grid"></div>
-      <p class="catalog-footnote">NF and MF membranes are not listed in this export. <a href="https://www.pressuredropfiltration.com/contact-us">Ask us about availability ↗</a></p>
+      <p class="catalog-footnote">NF pricing is newly provided and is not from the Square export. MF membranes are available by inquiry. <a href="contact.html">Ask us about specifications and availability ↗</a></p>
     </section>
 
     <section class="membranes section wrap" id="membranes">
       <div class="section-label"><span>03 / THE RIGHT MEMBRANE</span><span class="label-line"></span><span>ONE SYSTEM. MORE POSSIBILITIES.</span></div>
       <div class="membrane-layout">
-        <div><h2>One size doesn’t<br>fit <em>every wine.</em></h2><p>Different wines call for different approaches. King Tubby is compatible with a range of membrane options to give you flexibility as your needs evolve.</p><a class="button button-dark" href="https://www.pressuredropfiltration.com/contact-us">Let’s find your fit <span>↗</span></a></div>
+        <div><h2>One size doesn’t<br>fit <em>every wine.</em></h2><p>Different wines call for different approaches. King Tubby is compatible with a range of membrane options to give you flexibility as your needs evolve.</p><a class="button button-dark" href="contact.html">Let’s find your fit <span>↗</span></a></div>
         <div class="membrane-list">
-          <div><span>01</span><strong>BW</strong><p>High-selectivity reverse osmosis</p><a href="https://www.pressuredropfiltration.com/product/bw-4040-ro-membrane-high-selectivity/14" aria-label="View BW membrane">↗</a></div>
-          <div><span>02</span><strong>XLP</strong><p>High-throughput reverse osmosis</p><a href="https://www.pressuredropfiltration.com/product/xlp-4040-ro-membrane-high-throughput/13" aria-label="View XLP membrane">↗</a></div>
-          <div><span>03</span><strong>NF</strong><p>Nanofiltration membrane</p><a href="https://www.pressuredropfiltration.com/contact-us" aria-label="Ask about NF membrane">↗</a></div>
-          <div><span>04</span><strong>MF</strong><p>Microfiltration membrane</p><a href="https://www.pressuredropfiltration.com/contact-us" aria-label="Ask about MF membrane">↗</a></div>
+          <div><span>01</span><strong>BW</strong><p>High-selectivity reverse osmosis</p><a href="product.html?item=BW%204040%20RO%20Membrane%20-%20High%20Selectivity" aria-label="View BW membrane">↗</a></div>
+          <div><span>02</span><strong>XLP</strong><p>High-throughput reverse osmosis</p><a href="product.html?item=XLP%204040%20RO%20Membrane%20-%20High%20Throughput" aria-label="View XLP membrane">↗</a></div>
+          <div><span>03</span><strong>NF</strong><p>Nanofiltration membrane</p><a href="product.html?item=NF%204040%20Nanofiltration%20Membrane" aria-label="View NF membrane">↗</a></div>
+          <div><span>04</span><strong>MF</strong><p>Microfiltration membrane</p><a href="product.html?item=MF%20Microfiltration%20Membrane" aria-label="View MF membrane">↗</a></div>
         </div>
       </div>
     </section>
@@ -130,7 +132,7 @@
         <p>Pressure Drop Filtration started with a familiar challenge: a small wine producer, a difficult vintage, and filtration options built for operations much larger than our own.</p>
         <p>Drawing on backgrounds in engineering, biochemistry, and business, we set out to build a more accessible solution. The result was a practical filtration system designed around the realities of smaller-scale production.</p>
         <p>Today, that same spirit guides everything we do. We believe independent producers deserve thoughtful equipment, useful options, and a partner who understands how much care goes into every vintage.</p>
-        <a class="inline-link" href="https://www.pressuredropfiltration.com/contact-us">Let’s talk about your wine <span>↗</span></a>
+        <a class="inline-link" href="contact.html">Let’s talk about your wine <span>↗</span></a>
       </div>
     </section>
 
@@ -138,15 +140,15 @@
       <div class="section-label"><span>05 / HERE TO HELP</span><span class="label-line"></span><span>KNOWLEDGE FOR THE CELLAR</span></div>
       <div class="section-heading"><div><h2>A little clarity <em>goes a long way.</em></h2><p>Practical resources for getting to know your equipment.</p></div></div>
       <div class="resource-grid">
-        <a class="resource-card" href="https://www.pressuredropfiltration.com/king-tubby-manual"><span class="resource-icon">↗</span><small>OWNER’S MANUAL</small><h3>Get to know King Tubby.</h3><p>Find operating guidance for your filtration system.</p><span class="resource-action">READ THE MANUAL →</span></a>
-        <a class="resource-card" href="https://www.pressuredropfiltration.com/activated-carbon-manual"><span class="resource-icon">↗</span><small>OWNER’S MANUAL</small><h3>Activated carbon.</h3><p>Explore guidance for your activated carbon filter.</p><span class="resource-action">READ THE MANUAL →</span></a>
-        <div class="resource-card video-card"><small>KING TUBBY INTRODUCTION</small><h3>See it in action.</h3><p>Get an introduction to the King Tubby RO unit.</p><div class="video-player"><button id="load-video" type="button" aria-label="Load King Tubby introduction video">▶ <span>Load video</span></button></div><a class="resource-action" href="https://youtu.be/0-afERlnXUw">WATCH ON YOUTUBE ↗</a><p class="video-note">Loading the video connects to YouTube.</p></div>
+        <a class="resource-card" href="manuals.html#king-tubby"><span class="resource-icon">↗</span><small>OWNER’S MANUAL</small><h3>Get to know King Tubby.</h3><p>Find operating guidance for your filtration system.</p><img class="resource-image" src="assets/king-tubby-sketch.png" alt="Line drawing of the King Tubby reverse osmosis unit"><span class="resource-action">READ THE MANUAL →</span></a>
+        <a class="resource-card" href="manuals.html#anion-resin"><span class="resource-icon">↗</span><small>OWNER’S MANUAL</small><h3>Anion resin tank.</h3><p>Explore guidance for your anion exchange filter.</p><img class="resource-image" src="assets/anion-tank-sketch.png" alt="Line drawing of an anion resin tank"><span class="resource-action">READ THE MANUAL →</span></a>
+        <div class="resource-card video-card"><small>KING TUBBY INTRODUCTION</small><h3>See it in action.</h3><p>Get an introduction to the King Tubby RO unit.</p><div class="video-player"><iframe src="https://www.youtube-nocookie.com/embed/0-afERlnXUw" title="King Tubby RO Unit for wine filtration" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a class="resource-action" href="https://youtu.be/0-afERlnXUw">WATCH ON YOUTUBE ↗</a><p class="video-note">Video hosted by YouTube.</p></div>
       </div>
-      <div class="more-manuals">More resources: <a href="faq.html">Frequently asked questions →</a><a href="https://www.pressuredropfiltration.com/anion-exchange-manual">Anion exchange manual ↗</a><a href="https://www.pressuredropfiltration.com/cation-exchange-manual">Cation exchange manual ↗</a><a href="https://www.pressuredropfiltration.com/virtual-demo-registration">Request a virtual demo ↗</a></div>
+      <div class="more-manuals">More resources: <a href="faq.html">Frequently asked questions →</a><a href="manuals.html#booster-pump">Permeate booster pump manual →</a><a href="manuals.html#carbon-filter">Activated carbon manual →</a><a href="manuals.html#cation-resin">Cation exchange manual →</a></div>
     </section>
 
-    <section class="contact-section" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow light"><span class="eyebrow-line"></span> GOOD WINE STARTS WITH A CONVERSATION</div><h2>Let’s make something<br><em>good even better.</em></h2></div><div><p>Have a question about your wine, your equipment, or where to start? We’d love to hear what you’re working on.</p><a class="button button-light" href="https://www.pressuredropfiltration.com/contact-us">Get in touch <span>↗</span></a></div></div></section>
+    <section class="contact-section" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow light"><span class="eyebrow-line"></span> GOOD WINE STARTS WITH A CONVERSATION</div><h2>Let’s make something<br><em>good even better.</em></h2></div><div><p>Have a question about your wine, your equipment, or where to start? We’d love to hear what you’re working on.</p><a class="button button-light" href="contact.html">Get in touch <span>↗</span></a></div></div></section>
   </main>
-  <footer><div class="wrap"><div class="footer-top"><a class="brand footer-brand" href="#home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a><p>Thoughtful filtration for the<br>independently minded.</p><div class="footer-links"><div><small>EXPLORE</small><a href="#shop">Shop</a><a href="#membranes">Membranes</a><a href="#about">Our story</a></div><div><small>CONNECT</small><a href="#resources">Resources</a><a href="faq.html">FAQs</a><a href="https://www.pressuredropfiltration.com/contact-us">Contact us</a><a href="https://www.pressuredropfiltration.com/virtual-demo-registration">Virtual demo</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><span>MADE FOR THE CRAFT. MADE FOR YOU.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
+  <footer><div class="wrap"><div class="footer-top"><a class="brand footer-brand" href="#home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a><p>Thoughtful filtration for the<br>independently minded.</p><div class="footer-links"><div><small>EXPLORE</small><a href="#shop">Shop</a><a href="#membranes">Membranes</a><a href="#about">Our story</a></div><div><small>CONNECT</small><a href="#resources">Resources</a><a href="faq.html">FAQs</a><a href="contact.html">Contact us</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><span>MADE FOR THE CRAFT. MADE FOR YOU.</span><a href="#home">BACK TO TOP ↑</a></div></div></footer>
 </body>
 </html>

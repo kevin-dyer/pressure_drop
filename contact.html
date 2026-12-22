@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Pressure Drop Filtration about wine filtration equipment, membranes, and treatment.">
+  <title>Contact us | Pressure Drop Filtration</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+  <script src="cart-store.js" defer></script>
+  <script src="contact.js" defer></script>
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> FILTRATION FOR THE INDEPENDENT WINEMAKER</div>
+  <header class="site-header"><div class="header-inner wrap">
+    <a class="brand" href="index.html#home" aria-label="Pressure Drop Filtration home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="primary-nav" aria-label="Main navigation"><a href="index.html#solutions">Solutions</a><a href="index.html#catalog">Shop</a><a href="index.html#about">Our story</a><a href="index.html#resources">Resources</a><a href="faq.html">FAQs</a><a href="cart.html">Cart (<span data-cart-count>0</span>)</a><a href="contact.html" class="nav-contact" aria-current="page">Get in touch <span>↗</span></a></nav>
+  </div></header>
+  <main class="wrap contact-page">
+    <div class="contact-page-layout">
+      <div>
+        <div class="section-label">WE’RE HERE TO HELP</div>
+        <h1>Let’s talk about <em>your wine.</em></h1>
+        <p>Tell us about your wine, your equipment, or what you’re working on. We’ll help you find a practical path forward.</p>
+        <a class="inline-link" href="faq.html">Explore frequently asked questions ↗</a>
+      </div>
+      <section class="contact-form-panel">
+        <h2>Send us a message</h2>
+        <p>Fields marked * are required.</p>
+        <form id="contact-form">
+          <label for="contact-name">Name *</label>
+          <input id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+          <label for="contact-email">Email *</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          <label for="contact-company">Winery or business</label>
+          <input id="contact-company" name="company" autocomplete="organization" maxlength="100">
+          <label for="contact-message">How can we help? *</label>
+          <textarea id="contact-message" name="message" rows="7" maxlength="5000" required></textarea>
+          <p class="contact-privacy">Your details and message will be sent to Pressure Drop using Resend.</p>
+          <button id="contact-submit" class="button button-dark" type="submit">Send message →</button>
+          <p id="contact-status" class="cart-status" role="status" aria-live="polite"></p>
+        </form>
+        <noscript>Enable JavaScript and use the local storefront server to send a message.</noscript>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><a href="faq.html">QUESTIONS? VISIT OUR FAQ →</a><a href="index.html#home">HOME ↑</a></div></div></footer>
+</body>
+</html>
