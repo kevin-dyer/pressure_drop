@@ -8,7 +8,8 @@
     "test": "node --test"
   },
   "dependencies": {
-    "stripe": "^18.0.0"
+    "dotenv": "^18.0.10",
+    "stripe": "^23.4.0"
   },
   "engines": {
     "node": ">=20"

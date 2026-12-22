@@ -5,6 +5,11 @@ const Stripe = require('stripe');
 const { CheckoutError, createCheckout } = require('./checkout');
 const { ContactError, sendContactEmail } = require('./contact-email');
 
+if (require.main === module) {
+  const result = require('dotenv').config({ quiet: true });
+  if (result.error && result.error.code !== 'ENOENT') throw result.error;
+}
+
 const port = Number(process.env.PORT || 4242);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('PORT must be a valid TCP port.');
 const baseUrl = `http://127.0.0.1:${port}`;
@@ -28,7 +33,7 @@ function stripeClient() {
   if (!key.startsWith('sk_test_') && !key.startsWith('rk_test_')) {
     throw new CheckoutError('A Stripe test secret key is required; live keys are not accepted.');
   }
-  return new Stripe(key);
+  return new Stripe(key, { apiVersion: '2026-03-25.dahlia' });
 }
 
 async function bodyJson(req) {
@@ -75,14 +80,18 @@ async function handle(req, res) {
     if (!rateAllowed(req.socket.remoteAddress, 'checkout', 10)) return reply(res, 429, { error: 'Too many checkout attempts. Try again shortly.' });
     try {
       const body = await bodyJson(req);
+      const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY || '';
+      if (!/^pk_test_[a-zA-Z0-9]+$/.test(publishableKey)) {
+        throw new CheckoutError('A Stripe test publishable key is required; live keys are not accepted.');
+      }
       let from;
       try { from = JSON.parse(process.env.SHIP_FROM || ''); }
       catch { throw new CheckoutError('Set SHIP_FROM to a complete US origin address before testing.'); }
-      const checkoutUrl = await createCheckout({
+      const clientSecret = await createCheckout({
         items: body.items, address: body.address, from, stripe: stripeClient(),
         shippoToken: process.env.SHIPPO_API_KEY, baseUrl
       });
-      return reply(res, 200, { url: checkoutUrl });
+      return reply(res, 200, { client_secret: clientSecret, publishable_key: publishableKey });
     } catch (error) {
       if (error instanceof CheckoutError) return reply(res, 400, { error: error.message });
       console.error('Test checkout failed:', error.message);

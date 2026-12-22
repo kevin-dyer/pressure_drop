@@ -37,7 +37,15 @@ test('missing configuration and email-service failures never report success', as
   const noSend = () => { throw new Error('Email must not be sent'); };
   await assert.rejects(sendContactEmail(inquiry, { apiKey: '', from: 'sender@example.com', fetcher: noSend }), /not configured/);
   await assert.rejects(sendContactEmail(inquiry, { apiKey: 'test', from: 'invalid', fetcher: noSend }), /not configured/);
-  await assert.rejects(sendContactEmail(inquiry, { apiKey: 'test', from: 'sender@example.com', fetcher: async () => ({ ok: false }) }), /could not accept/);
+  const originalError = console.error;
+  const logs = [];
+  console.error = (...args) => logs.push(args.join(' '));
+  try {
+    await assert.rejects(sendContactEmail(inquiry, { apiKey: 'test-secret', from: 'sender@example.com', fetcher: async () => ({ ok: false, status: 403 }) }), /could not accept/);
+    assert.deepEqual(logs, ['Resend rejected the contact email (HTTP 403).']);
+  } finally {
+    console.error = originalError;
+  }
   await assert.rejects(sendContactEmail(inquiry, { apiKey: 'test', from: 'sender@example.com', fetcher: async () => ({ ok: true, json: async () => ({}) }) }), /did not confirm/);
 });
 
@@ -79,6 +87,6 @@ test('contact endpoint serves the form and reports validation and configuration 
   assert.equal(success.status, 200);
   assert.equal((await success.json()).sent, true);
   assert.equal(sent.reply_to, inquiry.email);
-  global.fetch = async () => ({ ok: false });
+  global.fetch = async () => ({ ok: false, status: 403 });
   assert.equal((await post(inquiry)).status, 502);
 });

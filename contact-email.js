@@ -57,7 +57,10 @@ async function sendContactEmail(input, { apiKey, from, fetcher = fetch }) {
     }),
     signal: AbortSignal.timeout(20000)
   });
-  if (!response.ok) throw new ContactError('The email service could not accept your message. Please try again later.', 502);
+  if (!response.ok) {
+    console.error(`Resend rejected the contact email (HTTP ${response.status}).`);
+    throw new ContactError('The email service could not accept your message. Please try again later.', 502);
+  }
   const result = await response.json();
   if (!result.id || typeof result.id !== 'string') {
     throw new ContactError('The email service did not confirm your message. Please try again later.', 502);

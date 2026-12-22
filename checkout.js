@@ -94,6 +94,11 @@ async function createCheckout({ items, address, from, stripe, shippoToken, baseU
   if (!Number.isSafeInteger(shipping)) throw new CheckoutError('The sandbox shipping total is invalid.');
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
+    ui_mode: 'form',
+    billing_address_collection: 'auto',
+    phone_number_collection: { enabled: false },
+    submit_type: 'auto',
+    integration_identifier: 'custom_embedded_web_0001',
     line_items: lines.map((line) => ({
       price_data: { currency: 'usd', unit_amount: Math.round(line.variant.price * 100),
         tax_behavior: 'exclusive', product_data: { name: line.product.name, description: line.variant.name } },
@@ -105,15 +110,13 @@ async function createCheckout({ items, address, from, stripe, shippoToken, baseU
       type: 'fixed_amount', fixed_amount: { amount: shipping, currency: 'usd' },
       display_name: 'Shippo sandbox shipping estimate'
     } }],
-    success_url: `${baseUrl}/success.html?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${baseUrl}/cart.html?checkout=cancelled`
+    return_url: `${baseUrl}/success.html?session_id={CHECKOUT_SESSION_ID}`
   });
-  const checkoutUrl = session.url && new URL(session.url);
-  if (!checkoutUrl || checkoutUrl.protocol !== 'https:' || checkoutUrl.hostname !== 'checkout.stripe.com' ||
-      typeof session.id !== 'string' || !session.id.startsWith('cs_test_')) {
+  if (typeof session.id !== 'string' || !/^cs_test_[a-zA-Z0-9]+$/.test(session.id) ||
+      typeof session.client_secret !== 'string' || !session.client_secret.startsWith(`${session.id}_secret_`)) {
     throw new CheckoutError('Stripe did not return a valid test checkout session.');
   }
-  return session.url;
+  return session.client_secret;
 }
 
 module.exports = { CheckoutError, validateAddress, validateItems, createCheckout };

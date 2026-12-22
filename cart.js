@@ -4,9 +4,24 @@ const checkoutMessage = document.querySelector('#checkout-message');
 const subtotal = document.querySelector('#subtotal');
 const checkoutButton = document.querySelector('#checkout-button');
 const checkoutForm = document.querySelector('#checkout-form');
+const stripeContainer = document.querySelector('#stripe-checkout-form');
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+let checkoutAttempt = 0;
+let stripeForm;
+let cartIsValid = false;
+
+function invalidateCheckout() {
+  checkoutAttempt += 1;
+  if (stripeForm) {
+    stripeForm.destroy();
+    stripeForm = undefined;
+  }
+  checkoutMessage.textContent = '';
+  checkoutButton.disabled = !cartIsValid;
+}
 
 function renderCart() {
+  invalidateCheckout();
   itemsContainer.replaceChildren();
   cartMessage.textContent = '';
   try {
@@ -21,6 +36,19 @@ function renderCart() {
       else total += variant.price * item.quantity;
       const row = document.createElement('article');
       row.className = 'cart-item';
+      const thumbnail = document.createElement('div');
+      thumbnail.className = 'cart-item-image';
+      if (product && product.images && product.images.length) {
+        const image = document.createElement('img');
+        image.src = productImagePath(product.images[0]);
+        image.alt = '';
+        image.loading = 'lazy';
+        thumbnail.append(image);
+      } else {
+        thumbnail.textContent = 'PHOTO COMING SOON';
+      }
+      const details = document.createElement('div');
+      details.className = 'cart-item-details';
       const title = document.createElement('h2');
       title.textContent = item.name;
       const option = document.createElement('p');
@@ -65,14 +93,17 @@ function renderCart() {
         } catch (error) { cartMessage.textContent = `Unable to update the cart: ${error.message}`; }
       });
       controls.append(label, remove);
-      row.append(title, option, controls);
+      details.append(title, option, controls);
+      row.append(thumbnail, details);
       itemsContainer.append(row);
     });
     if (!valid && items.length) cartMessage.textContent = 'Remove unavailable items before checkout.';
     subtotal.textContent = money.format(total);
-    checkoutButton.disabled = !valid;
+    cartIsValid = valid;
+    checkoutButton.disabled = !cartIsValid;
   } catch (error) {
     cartMessage.textContent = `Unable to read cart: ${error.message} Use Clear test cart to start again.`;
+    cartIsValid = false;
     checkoutButton.disabled = true;
   }
 }
@@ -82,25 +113,63 @@ document.querySelector('#clear-cart').addEventListener('click', () => {
   catch (error) { cartMessage.textContent = `Unable to clear cart: ${error.message}`; }
 });
 window.addEventListener('storage', renderCart);
+checkoutForm.addEventListener('input', invalidateCheckout);
 checkoutForm.addEventListener('submit', async (event) => {
   event.preventDefault();
+  invalidateCheckout();
+  const attempt = checkoutAttempt;
   checkoutButton.disabled = true;
   checkoutMessage.textContent = 'Requesting a test shipping quote…';
   try {
+    if (typeof Stripe !== 'function') throw new Error('Stripe could not load. Check your connection and try again.');
     const address = Object.fromEntries(new FormData(checkoutForm));
     const response = await fetch('/api/checkout', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items: readCart(), address })
     });
     const result = await response.json();
+    if (attempt !== checkoutAttempt) return;
     if (!response.ok) throw new Error(result.error || 'Unable to start checkout.');
-    const destination = new URL(result.url);
-    if (destination.protocol !== 'https:' || destination.hostname !== 'checkout.stripe.com') throw new Error('Invalid Stripe checkout URL.');
-    location.assign(destination.href);
+    if (typeof result.client_secret !== 'string' || typeof result.publishable_key !== 'string' ||
+        !/^pk_test_[a-zA-Z0-9]+$/.test(result.publishable_key)) throw new Error('Invalid test checkout configuration.');
+    const stripe = Stripe(result.publishable_key);
+    const checkout = stripe.initCheckoutFormSdk({
+      clientSecret: result.client_secret,
+      appearance: {
+        theme: 'stripe', labels: 'auto', inputs: 'spaced',
+        variables: {
+          borderRadius: '4px', colorBackground: '#ffffff', colorDanger: '#df1b41',
+          colorPrimary: '#0570de', colorSuccess: '#00c853', colorText: '#30313d',
+          fontFamily: 'default', fontSizeBase: '16px', spacingUnit: '4px'
+        }
+      }
+    });
+    stripeForm = checkout.createForm({ layout: 'expanded' });
+    stripeForm.on('loaderror', () => {
+      if (attempt !== checkoutAttempt) return;
+      invalidateCheckout();
+      checkoutMessage.textContent = 'Stripe could not load the checkout form. Please try again.';
+    });
+    stripeForm.mount(stripeContainer);
+    const loadActionsResult = await checkout.loadActions();
+    if (attempt !== checkoutAttempt) return;
+    if (loadActionsResult.type !== 'success') throw new Error(loadActionsResult.error?.message || 'Stripe could not load the checkout form.');
+    stripeForm.on('confirm', async (confirmEvent) => {
+      try {
+        await loadActionsResult.actions.confirm({ formConfirmEvent: confirmEvent });
+      } catch {
+        checkoutMessage.textContent = 'Unable to confirm the test payment. Please try again.';
+      }
+    });
+    checkoutMessage.textContent = 'Complete your test payment below. Use the same shipping address as the quote.';
   } catch (error) {
+    if (attempt !== checkoutAttempt) return;
+    if (stripeForm) {
+      stripeForm.destroy();
+      stripeForm = undefined;
+    }
     checkoutMessage.textContent = `Test checkout could not start: ${error.message}`;
     checkoutButton.disabled = false;
   }
 });
 renderCart();
-if (new URLSearchParams(location.search).get('checkout') === 'cancelled') checkoutMessage.textContent = 'Test checkout was cancelled; your cart is unchanged.';
