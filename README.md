@@ -39,7 +39,7 @@ One-time setup:
 1. Install the Google Cloud CLI (`brew install --cask gcloud-cli`), then run `gcloud auth login` and `firebase login`.
 2. Create a Google Cloud project, link a billing account, and add Firebase to it on the Blaze plan (`firebase projects:addfirebase PROJECT_ID`).
 
-Deploy, and redeploy after any change, with `./deploy.sh PROJECT_ID`. The script copies the six checkout settings from `.env` into Secret Manager, deploys the `pressure-drop` service in `us-west1` (one instance), and publishes Hosting. `.env` itself is not uploaded; `.gcloudignore` controls what is.
+Deploy, and redeploy after any change, with `./deploy.sh PROJECT_ID`. The script copies the six checkout settings from `.env` into Secret Manager, deploys the `pressure-drop` service in `us-west1` (one instance), and publishes Hosting. `.env` itself is not uploaded; `.gcloudignore` controls what is. Cloud Build builds the image from `Dockerfile`, and `.dockerignore` controls what goes into it, so add any new file types to both.
 
 Test `https://PROJECT_ID.web.app` without completing a payment. Only then move the domain:
 

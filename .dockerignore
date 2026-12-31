@@ -1,0 +1,9 @@
+# Copy only what the storefront needs, so credentials and private exports stay out of the image.
+**
+!package.json
+!package-lock.json
+!*.js
+*.test.js
+!*.html
+!styles.css
+!assets

@@ -1,5 +1,7 @@
 # Upload only what the storefront needs, so credentials and private exports stay local.
 *
+!Dockerfile
+!.dockerignore
 !package.json
 !package-lock.json
 !*.js
