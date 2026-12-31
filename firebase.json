@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "public": "hosting",
+    "ignore": ["**/.*"],
+    "rewrites": [
+      { "source": "**", "run": { "serviceId": "pressure-drop", "region": "us-west1" } }
+    ]
+  }
+}

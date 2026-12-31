@@ -1,6 +1,6 @@
 :root{--ink:#202a24;--green:#25392f;--forest:#18362c;--muted:#6d766d;--paper:#f8f8f3;--cream:#f0f1e9;--line:#d5dad0;--accent:#c8d0b4;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",Arial,sans}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:15px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit}
@@ -42,6 +42,8 @@ h1 em,h2 em{font-weight:400}
 .button-light:hover{background:#dce4d1}
 .button-dark{background:#253d30;color:#fff}
 .button-dark:hover{background:#49624e}
+.cart-toast{position:fixed;z-index:10;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:#253d30;color:#fff;padding:16px 24px;box-shadow:0 6px 24px #0004;font-size:14px;font-weight:700;line-height:1.5;text-align:center}
+.cart-toast:empty{display:none}
 .text-link,.inline-link{font-size:11px;font-weight:700}
 .text-link span,.inline-link span{margin-left:18px;font-size:15px}
 .light-link{border-bottom:1px solid rgba(255,255,255,.55);padding:0 0 10px}
@@ -66,6 +68,10 @@ h2{font-size:clamp(39px,4.2vw,61px);line-height:1.09}
 .section-heading>div>p{margin-top:16px;color:#748074;font-size:13px;line-height:1.6}
 .section-heading .inline-link{white-space:nowrap}
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product-card,.catalog-card{position:relative;transition:box-shadow .2s}
+.product-card:hover,.catalog-card:hover{box-shadow:0 6px 20px #25392f26}
+.product-card:focus-within,.catalog-card:focus-within{outline:2px solid #253d30;outline-offset:3px}
+.product-card .product-link::after,.catalog-card .product-link::after{content:"";position:absolute;inset:0;z-index:1}
 .product-image{height:290px;position:relative;overflow:hidden;background:#d8dfd3}
 .product-image-photo img{width:100%;height:100%;object-fit:cover;object-position:68% center;transition:transform .35s}
 .product-image-contain img{object-fit:contain;object-position:center}
@@ -101,6 +107,8 @@ h2{font-size:clamp(39px,4.2vw,61px);line-height:1.09}
 .gallery-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:9px;letter-spacing:.13em;color:#657067;font-weight:700}
 .gallery-notice{position:absolute;top:8px;left:8px;background:#fbfbf7ef;padding:5px 7px;font-size:10px;color:#415345}
 .gallery-controls{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:8px;background:#fbfbf7eF;padding:3px 6px;font-size:11px}
+.catalog-card .gallery-controls,.catalog-card label,.catalog-card select,.catalog-card a.catalog-price{position:relative;z-index:2}
+.catalog-card .gallery-controls{position:absolute}
 .gallery-controls button{border:0;background:transparent;color:var(--ink);font-size:18px;cursor:pointer;padding:4px 7px}
 .gallery-controls button:focus-visible{outline:2px solid #253d30;outline-offset:2px}
 .catalog-category{font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#667b67}
@@ -218,6 +226,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .cart-subtotal{display:flex;justify-content:space-between;margin-top:24px}
 .checkout-panel h3{font-size:13px;margin-top:25px}
 .checkout-panel input{width:100%}
+.address-search{position:relative}
+.address-suggestions{position:absolute;z-index:6;top:100%;left:0;right:0;max-height:240px;overflow:auto;list-style:none;margin:0;padding:0;background:#fff;border:1px solid #bdc9ba;box-shadow:0 6px 16px #0002}
+.address-suggestions[hidden]{display:none}
+.address-suggestions li{padding:12px;font-size:13px;line-height:1.4;cursor:pointer}
+.address-suggestions li:hover,.address-suggestions li[aria-selected="true"]{background:#e8ede2}
+.address-search-message,.address-search-credit{font-size:11px;line-height:1.5;color:#58675d;margin-top:6px}
+.address-search-credit a{text-decoration:underline}
+.checkout-panel input[readonly]{background:#f4f6f1}
 .address-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .checkout-panel .button{width:100%;margin-top:25px}
 .contact-page{padding-top:90px;padding-bottom:110px;min-height:70vh}

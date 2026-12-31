@@ -1,0 +1,10 @@
+# Upload only what the storefront needs, so credentials and private exports stay local.
+*
+!package.json
+!package-lock.json
+!*.js
+*.test.js
+!*.html
+!styles.css
+!assets/
+!assets/**

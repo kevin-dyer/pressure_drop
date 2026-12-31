@@ -3,54 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Test cart | Pressure Drop Filtration</title>
+  <title>Cart | Pressure Drop Filtration</title>
   <link rel="icon" href="assets/logo.png">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://js.stripe.com/dahlia/stripe.js" defer></script>
   <script src="site.js" defer></script>
-  <script src="catalog.js" defer></script>
+  <script src="catalog-client.js" defer></script>
   <script src="cart-store.js" defer></script>
+  <script src="address-autocomplete.js" defer></script>
   <script src="cart.js" defer></script>
 </head>
 <body>
-  <div class="announcement">TEST STORE ONLY &nbsp; / &nbsp; NO REAL ORDERS OR PAYMENTS</div>
+  <div class="announcement">FILTRATION FOR THE INDEPENDENT WINEMAKER</div>
   <header class="site-header"><div class="header-inner wrap">
     <a class="brand" href="index.html#home" aria-label="Pressure Drop Filtration home"><img src="assets/logo.png" alt=""><span><strong>PRESSURE DROP</strong><small>F I L T R A T I O N</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
-    <nav id="primary-nav" aria-label="Main navigation"><a href="index.html#solutions">Solutions</a><a href="index.html#catalog">Shop</a><a href="index.html#about">Our story</a><a href="index.html#resources">Resources</a><a href="faq.html">FAQs</a><a href="cart.html">Cart (<span data-cart-count>0</span>)</a><a href="contact.html" class="nav-contact">Get in touch <span>↗</span></a></nav>
+    <nav id="primary-nav" aria-label="Main navigation"><a href="index.html#solutions">Solutions</a><a href="index.html#shop">Shop</a><a href="index.html#about">Our story</a><a href="index.html#resources">Resources</a><a href="faq.html">FAQs</a><a href="cart.html">Cart (<span data-cart-count>0</span>)</a><a href="contact.html" class="nav-contact">Get in touch <span>↗</span></a></nav>
   </div></header>
   <main class="wrap cart-page">
     <a class="back-link" href="index.html#catalog">← Continue shopping</a>
-    <div class="section-label">SANDBOX CHECKOUT</div>
-    <h1>Your test cart</h1>
-    <p class="cart-intro">No real orders or payments. Shipping estimates use unverified package data and are for testing only. Your shipping address is sent to Shippo for a test quote and collected again in Stripe; use the same address in both places.</p>
+    <div class="section-label">YOUR CART</div>
+    <h1>Your cart</h1>
+    <p class="cart-intro">Enter your shipping address to calculate shipping and tax before checkout.</p>
     <div class="cart-layout">
       <section aria-label="Cart items">
         <div id="cart-items"></div>
         <p id="cart-message" class="cart-status" role="status"></p>
-        <button id="clear-cart" type="button" class="text-button">Clear test cart</button>
+        <button id="clear-cart" type="button" class="text-button">Clear cart</button>
       </section>
       <section class="checkout-panel">
-        <h2>Test checkout</h2>
+        <h2>Order summary</h2>
         <p class="cart-subtotal">Subtotal <strong id="subtotal">$0.00</strong></p>
-        <p class="checkout-note">Stripe calculates test tax where configured. Sandbox shipping is estimated from your address. Some items cannot be quoted until package details are provided. No inventory is reserved.</p>
-        <form id="checkout-form">
-          <h3>US shipping address for test quote</h3>
-          <label for="name">Name</label><input id="name" name="name" autocomplete="shipping name" required maxlength="100">
-          <label for="street1">Address</label><input id="street1" name="street1" autocomplete="shipping address-line1" required maxlength="100">
-          <label for="street2">Address line 2 (optional)</label><input id="street2" name="street2" autocomplete="shipping address-line2" maxlength="100">
-          <label for="city">City</label><input id="city" name="city" autocomplete="shipping address-level2" required maxlength="100">
-          <div class="address-row">
-            <div><label for="state">State (two letters)</label><input id="state" name="state" autocomplete="shipping address-level1" required pattern="[A-Za-z]{2}" maxlength="2"></div>
-            <div><label for="zip">ZIP code</label><input id="zip" name="zip" autocomplete="shipping postal-code" required pattern="[0-9]{5}(-[0-9]{4})?" maxlength="10"></div>
+        <form id="shipping-form">
+          <h3>Shipping address (US)</h3>
+          <label for="ship-name">Full name</label><input id="ship-name" name="name" autocomplete="name" maxlength="100" required>
+          <label for="ship-search">Find your street address</label>
+          <div class="address-search">
+            <input id="ship-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-suggestions" aria-describedby="address-search-message" autocomplete="off" maxlength="200" required>
+            <ul id="address-suggestions" class="address-suggestions" role="listbox" hidden></ul>
           </div>
-          <button class="button button-dark" id="checkout-button" type="submit">Load Stripe test checkout →</button>
-          <p id="checkout-message" class="cart-status" role="status"></p>
+          <p id="address-search-message" class="address-search-message" role="status"></p>
+          <p class="address-search-credit">Address search by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a></p>
+          <input id="address-selection" name="addressSelection" type="hidden">
+          <label for="ship-street1">Street address</label><input id="ship-street1" name="street1" maxlength="100" readonly required>
+          <label for="ship-street2">Apartment, suite (optional)</label><input id="ship-street2" name="street2" autocomplete="address-line2" maxlength="100">
+          <label for="ship-city">City</label><input id="ship-city" name="city" maxlength="100" readonly required>
+          <label for="ship-state">State (2 letters)</label><input id="ship-state" name="state" maxlength="2" pattern="[A-Za-z]{2}" readonly required>
+          <label for="ship-zip">ZIP code</label><input id="ship-zip" name="zip" maxlength="10" pattern="\d{5}(-\d{4})?" readonly required>
+          <button id="get-quote" class="button button-dark" type="submit" disabled>Get shipping and tax</button>
         </form>
-        <div id="stripe-checkout-form"></div>
+        <p class="cart-subtotal">Shipping <span id="shipping-cost">—</span></p>
+        <p class="cart-subtotal">Sales tax <span id="tax-cost">—</span></p>
+        <p class="cart-subtotal">Total <strong id="order-total">—</strong></p>
+        <p id="checkout-message" class="cart-status" role="status"></p>
+        <p class="checkout-note">Inventory is not reserved. Payments are processed securely by Square.</p>
+        <button id="checkout" class="button button-dark" type="button" disabled>Checkout</button>
       </section>
     </div>
-    <noscript>Enable JavaScript to use the test cart.</noscript>
+    <noscript>Enable JavaScript to use the cart.</noscript>
   </main>
   <footer><div class="wrap"><div class="footer-bottom"><span>© <span id="year"></span> PRESSURE DROP FILTRATION LLC</span><a href="faq.html">QUESTIONS? VISIT OUR FAQ →</a><a href="index.html#home">HOME ↑</a></div></div></footer>
 </body>

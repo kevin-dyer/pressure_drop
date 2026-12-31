@@ -1,7 +1,8 @@
-// Square item-level box assignments and variation weights, for sandbox quotes only.
+// Item-level box assignments and variation weights.
 module.exports = {
   'Acidity Adjustment Kit - 0.5 cu.ft.': { dimensions: [10, 20, 20], weights: { Regular: 40 } },
   'BW 4040 RO Membrane - High Selectivity': { dimensions: [6, 6, 46], weights: { Single: 12, '2 pack': 24 } },
+  'NF 4040 Membrane - Nano Filtration': { dimensions: [6, 6, 46], weights: { Single: 12, '2 pack': 24 } },
   'XLP 4040 RO Membrane - High Throughput': { dimensions: [6, 6, 46], weights: { Single: 12, '2 pack': 24 } },
   'Granular Activated Carbon Filter - 0.5 cu.ft': { dimensions: [9, 20, 9], weights: { Regular: 23 } },
   'King Tubby - 3/4 HP Wine and Beverage RO Unit': {

@@ -1,4 +1,4 @@
-const CART_KEY = 'pressure-drop-test-cart-v1';
+const CART_KEY = 'pressure-drop-cart-v1';
 
 function readCart() {
   const saved = localStorage.getItem(CART_KEY);

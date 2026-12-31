@@ -1,7 +1,10 @@
 const container = document.querySelector('#product-content');
-const product = catalog.find((item) => item.name === new URLSearchParams(location.search).get('item'));
+const cartToast = document.querySelector('#cart-toast');
 const formatPrice = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+let cartToastTimer;
 
+function renderProduct() {
+const product = catalog.find((item) => item.name === new URLSearchParams(location.search).get('item'));
 if (!product) {
   container.textContent = 'This product could not be found. Return to the catalog to choose an item.';
 } else {
@@ -71,7 +74,19 @@ if (!product) {
     const price = document.createElement('strong');
     price.className = 'detail-price';
     price.setAttribute('aria-live', 'polite');
-    price.textContent = formatPrice.format(selectedVariant.price);
+    const stock = document.createElement('p');
+    stock.setAttribute('aria-live', 'polite');
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'button button-dark';
+    add.textContent = 'Add to cart →';
+    const updateOption = () => {
+      price.textContent = selectedVariant.price === null ? 'Contact us for pricing' : formatPrice.format(selectedVariant.price);
+      stock.textContent = availability(selectedVariant);
+      stock.hidden = !stock.textContent;
+      add.disabled = selectedVariant.price === null || (selectedVariant.stockStatus === 'tracked' && selectedVariant.stock < 1);
+    };
+    updateOption();
     if (product.variants.length > 1) {
       const label = document.createElement('label');
       label.htmlFor = 'product-option';
@@ -86,14 +101,10 @@ if (!product) {
       });
       select.addEventListener('change', () => {
         selectedVariant = product.variants[Number(select.value)];
-        price.textContent = formatPrice.format(selectedVariant.price);
+        updateOption();
       });
       info.append(label, select);
     }
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.className = 'button button-dark';
-    add.textContent = 'Add to test cart →';
     const status = document.createElement('p');
     status.className = 'cart-status';
     status.setAttribute('role', 'status');
@@ -102,17 +113,25 @@ if (!product) {
         const items = readCart();
         const variant = selectedVariant.name;
         const existing = items.find((item) => item.name === product.name && item.variant === variant);
-        if (existing && existing.quantity >= 10) throw new Error('The test cart limit is 10 of each option.');
+        if (existing && existing.quantity >= 10) throw new Error('The cart limit is 10 of each option.');
+        if (selectedVariant.stockStatus === 'tracked' && (existing?.quantity || 0) + 1 > selectedVariant.stock) {
+          throw new Error('The cart quantity exceeds the available stock.');
+        }
         if (existing) existing.quantity += 1;
         else items.push({ name: product.name, variant, quantity: 1 });
         saveCart(items);
-        status.textContent = 'Added to your test cart. No real purchase will be made.';
+        status.textContent = '';
+        clearTimeout(cartToastTimer);
+        cartToast.textContent = 'Added to your cart.';
+        cartToastTimer = setTimeout(() => { cartToast.textContent = ''; }, 4000);
       } catch (error) {
+        clearTimeout(cartToastTimer);
+        cartToast.textContent = '';
         console.error('Unable to add to cart:', error);
         status.textContent = `Unable to add to cart: ${error.message}`;
       }
     });
-    info.append(price, add, status);
+    info.append(price, stock, add, status);
   }
   const detailsTitle = document.createElement('h2');
   detailsTitle.textContent = 'Details';
@@ -120,15 +139,15 @@ if (!product) {
   product.details.forEach((detail) => { const li = document.createElement('li'); li.textContent = detail; details.append(li); });
   const note = document.createElement('p');
   note.className = 'detail-note';
-  note.textContent = 'Test store only. Prices and availability must be confirmed before live sales.';
+  note.textContent = 'Inventory is not reserved.';
   info.append(note, detailsTitle, details);
-  if (!product.quoteOnly) {
-    const original = document.createElement('a');
-    original.className = 'inline-link';
-    original.href = product.url;
-    original.textContent = product.priceLabel ? 'Contact us about this item ↗' : 'View the current Square listing ↗';
-    info.append(original);
-  }
   layout.append(visual, info);
   container.append(layout);
 }
+}
+
+container.textContent = 'Loading product…';
+loadCatalog().then(() => {
+  container.replaceChildren();
+  renderProduct();
+}).catch((error) => { container.textContent = `Unable to load product: ${error.message}`; });

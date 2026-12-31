@@ -14,7 +14,7 @@ const catalog = [
     category: 'treatment',
     images: ['NQF3YO63T5CNW5YAIQXEUPPM', 'ZULAPKGXOTFEUDRP56EJFHH6'],
     description: 'A larger anion resin and activated carbon combination for volatile acidity treatment.',
-    details: ['Includes a 1.0 cu. ft. weak-base anion tank and a 0.5 cu. ft. activated-carbon tank.', 'The larger resin bed provides additional capacity between regenerations; actual capacity depends on the wine and treatment.'],
+    details: ['Includes a 1.0 cu. ft. weak-base anion tank and a 0.5 cu. ft. activated-carbon tank.', 'The existing listing estimates about 60 gallons of wine per regeneration; actual capacity depends on the wine and treatment.'],
     url: 'https://www.pressuredropfiltration.com/product/volatile-acidity-filtration-kit-1-0-cu-ft-/8',
     variants: [{ name: 'Regular', price: 2200 }]
   },
@@ -23,7 +23,7 @@ const catalog = [
     category: 'treatment',
     images: ['BC2CMZJAOYAF2OLVSUXLAAP5', 'A6OIENX3VW67LOVSK6OULRGV', 'CZDB6DJ2YNPFHR6JAGOWORM3'],
     description: 'An anion resin tank and granular activated carbon filter for volatile acidity treatment.',
-    details: ['Includes a 0.5 cu. ft. weak-base anion tank and a 4.5 × 20 inch activated-carbon filter.', 'Use with an RO unit to treat permeate during VA reduction; resin capacity varies with the wine and process.'],
+    details: ['Includes a 0.5 cu. ft. weak-base anion tank and a 4.5 × 20 inch activated-carbon filter.', 'Use with an RO unit to treat permeate during VA reduction.', 'The existing listing estimates about 30 gallons of wine per regeneration; actual capacity depends on the wine and treatment.'],
     url: 'https://www.pressuredropfiltration.com/product/volatile-acidity-filtration-kit-0-5-cu-ft-/6',
     variants: [{ name: 'Regular', price: 1400 }]
   },
@@ -46,7 +46,7 @@ const catalog = [
     variants: [{ name: 'Single', price: 200 }, { name: '2 pack', price: 380 }]
   },
   {
-    name: 'NF 4040 Nanofiltration Membrane',
+    name: 'NF 4040 Membrane - Nano Filtration',
     category: 'membranes',
     images: ['4040-ro-membrane.png'],
     description: 'A 4040 nanofiltration membrane described as equivalent to NF90. Contact us to confirm specifications and availability.',
@@ -75,7 +75,7 @@ const catalog = [
     category: 'treatment',
     images: ['GPOCSSTZDTFKTMPIIJCPKCWJ', '7XI6Q7YLH3KSKSYL6T7VG5WX', 'X2B37HCSZWZJYC3E7BLYRVPJ'],
     description: 'A larger anion exchange tank for treating volatile acidity in RO permeate.',
-    details: ['1.0 cu. ft. weak-base anion resin tank for RO permeate treatment.', 'Resin can be regenerated for repeated use. Carbonated beverages can exhaust the resin and are not suitable for this filter.'],
+    details: ['1.0 cu. ft. weak-base anion resin tank for RO permeate treatment.', 'The existing listing recommends a downstream activated-carbon filter before returning permeate to the wine.', 'Resin can be regenerated for repeated use. Carbonated beverages can exhaust the resin and are not suitable for this filter.'],
     url: 'https://www.pressuredropfiltration.com/product/weak-base-anion-exchange-tank-1-0-cu-ft-/9',
     variants: [{ name: 'Regular', price: 1650 }]
   },
@@ -84,7 +84,7 @@ const catalog = [
     category: 'treatment',
     images: ['3RVBVIYDUF24PXQQQZ7FE5AB', 'ENMVNJ7NOCTKCNDUH3CFRU2H'],
     description: 'An anion exchange tank for treating volatile acidity in RO permeate.',
-    details: ['0.5 cu. ft. weak-base anion resin tank for RO permeate treatment.', 'Resin can be regenerated for repeated use. Carbonated beverages can exhaust the resin and are not suitable for this filter.'],
+    details: ['0.5 cu. ft. weak-base anion resin tank for RO permeate treatment.', 'The existing listing recommends a downstream activated-carbon filter before returning permeate to the wine.', 'Resin can be regenerated for repeated use. Carbonated beverages can exhaust the resin and are not suitable for this filter.'],
     url: 'https://www.pressuredropfiltration.com/product/weak-base-anion-exchange-tank-0-5-cu-ft-/4',
     variants: [{ name: 'Regular', price: 1150 }]
   },
@@ -93,7 +93,7 @@ const catalog = [
     category: 'treatment',
     images: ['activated-carbon-tank-white.png', '4QB4ZOMUOIA4CRRS5BDYQ3ML', '2BE2N2KTORE752DUSRV3WCFE'],
     description: 'Granular activated carbon for treating reverse osmosis permeate.',
-    details: ['0.5 cu. ft. granular activated carbon tank.', 'Used downstream of ion exchange to help remove undesirable odors or flavors from treated RO permeate.', 'Carbon can also affect desirable compounds; monitor the wine and replace exhausted media as appropriate.'],
+    details: ['0.5 cu. ft. granular activated carbon tank.', 'Can help reduce smoke- and Brett-related odors in RO permeate, or remove undesirable odors and flavors downstream of ion exchange.', 'Carbon can also affect desirable compounds; results vary. Monitor the wine and replace exhausted media as appropriate.'],
     url: 'https://www.pressuredropfiltration.com/product/granular-activated-carbon-filter-0-5-cu-ft/12',
     variants: [{ name: 'Regular', price: 775 }]
   },
@@ -101,7 +101,7 @@ const catalog = [
     name: 'Acidity Adjustment Kit - 0.5 cu.ft.',
     category: 'treatment',
     images: ['SOCWJ42VZGQ7VVWXNJXWWP3S'],
-    description: 'A weak acid cation resin tank and granular activated carbon post-filter.',
+    description: 'A cation resin tank and carbon post-filter for lowering wine pH without acid additions.',
     details: ['Includes a 0.5 cu. ft. weak-acid cation resin tank and a 4.5 × 20 inch activated-carbon filter.', 'Designed to treat RO permeate for acidity adjustment. Monitor wine characteristics during treatment.'],
     url: 'https://www.pressuredropfiltration.com/product/acidity-adjustment-kit-0-5-cu-ft-/7',
     variants: [{ name: 'Regular', price: 1400 }]
@@ -110,7 +110,7 @@ const catalog = [
     name: 'Weak Acid Cation Resin Tank - 0.5 cu.ft.',
     category: 'treatment',
     images: ['5PBZ43DY5SEAMOKUGNIMCANO', '5XAAJAALZ2Q5DTJ2J24AQ5XM'],
-    description: 'A cation resin tank for processing the permeate stream downstream of an RO unit.',
+    description: 'A cation resin tank for lowering wine pH by treating RO permeate without acid additions.',
     details: ['0.5 cu. ft. weak-acid cation resin tank for acidity adjustment of RO permeate.', 'The existing product listing recommends an activated-carbon filter downstream before returning permeate to the wine.'],
     url: 'https://www.pressuredropfiltration.com/product/weak-acid-cation-resin-tank-0-5-cu-ft-/10',
     variants: [{ name: 'Regular', price: 826 }]

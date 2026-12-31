@@ -79,7 +79,7 @@ function renderCatalog() {
       price.href = product.url;
       price.textContent = 'Contact us for pricing ↗';
     } else {
-      price.textContent = currency.format(product.variants[0].price);
+      price.textContent = product.variants[0].price === null ? 'Contact us for pricing' : currency.format(product.variants[0].price);
     }
     price.setAttribute('aria-live', 'polite');
 
@@ -97,22 +97,27 @@ function renderCatalog() {
         variantSelect.append(option);
       });
       variantSelect.addEventListener('change', () => {
-        price.textContent = currency.format(product.variants[Number(variantSelect.value)].price);
+        const selected = product.variants[Number(variantSelect.value)];
+        price.textContent = selected.price === null ? 'Contact us for pricing' : currency.format(selected.price);
       });
       card.append(variantLabel, variantSelect);
     }
 
     const priceLabel = document.createElement('span');
     priceLabel.className = 'catalog-price-label';
-    priceLabel.textContent = product.quoteOnly ? 'PRICING' : product.priceLabel || 'EXPORTED PRICE';
+    priceLabel.textContent = product.quoteOnly ? 'PRICING' : 'SQUARE PRICE';
     const link = document.createElement('a');
     link.className = 'product-link';
     link.href = `product.html?item=${encodeURIComponent(product.name)}`;
     link.textContent = 'View product details ↗';
+    link.setAttribute('aria-label', `View details for ${product.name}`);
     card.append(priceLabel, price, link);
     catalogGrid.append(card);
   });
 }
 
 catalogFilter.addEventListener('change', renderCatalog);
-renderCatalog();
+catalogCount.textContent = 'Loading products…';
+loadCatalog().then(renderCatalog).catch((error) => {
+  catalogCount.textContent = `Unable to load products: ${error.message}`;
+});
